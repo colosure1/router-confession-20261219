@@ -1,17 +1,21 @@
-// Wi-Fi router confession entry: one deadpan line, one sentence.
-// The router admits it schedules its breakdowns for maximum drama,
-// timed to the exact second the plot finally pays off.
+// Router confession, take two: the box on the shelf finally talks.
+// It owns up to timing every outage for the worst possible moment,
+// right when the film lands its biggest reveal.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const line =
-  "I don't die at random — I wait until the movie's final scene, because nobody appreciates a router with perfect timing until it's gone.";
+const confession = [
+  "I don't die at random — I wait until the movie's final scene,",
+  "because nobody appreciates a router with perfect timing until it's gone.",
+].join(" ");
 
-if (line.length < 1 || line.length > 200) {
-  throw new Error(`entry must be 1-200 characters, got ${line.length}`);
+const limit = 200;
+if (confession.length === 0 || confession.length > limit) {
+  throw new Error(`confession must be 1-${limit} chars, got ${confession.length}`);
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
-console.log(`entry ready: ${line.length} characters, buffering the finale`);
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const target = join(outDir, "entry.txt");
+writeFileSync(target, confession + "\n", "utf8");
+console.log(`confession filed: ${confession.length} chars, buffering the finale`);
